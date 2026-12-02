@@ -1,0 +1,128 @@
+/* ตั้งค่าพื้นหลังและฟอนต์ภาพรวม */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* ตกแต่งฟอร์มให้มีมิติ เงาสวยงาม และขอบไล่สีด้านบน */
+form {
+    max-width: 650px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #4e73df;
+}
+
+/* หัวข้อหลักในฟอร์ม */
+h2 {
+    text-align: center;
+    color: #2e384d;
+    margin-bottom: 25px;
+}
+
+/* ตกแต่งกล่อง fieldset ให้ดูสะอาดตาและมีเส้นขอบละมุน */
+fieldset {
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: #fafbfc;
+}
+
+/* ข้อความหัวข้อ fieldset (legend) ให้ดูโดดเด่น */
+legend {
+    font-weight: bold;
+    color: #4e73df;
+    padding: 0 10px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+}
+
+/* ข้อ 10: label อยู่เหนือช่อง และเปลี่ยนสีตัวอักษรให้อ่านง่าย */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+/* ข้อ 10: ช่องกว้าง 100% พร้อมปรับแต่งลูกเล่นเมื่อใช้งาน */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+    transition: all 0.3s ease; /* เพิ่มความนุ่มนวลเวลาเปลี่ยนสถานะ */
+}
+
+/* ปรับระยะห่างของ radio และ checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    accent-color: #4e73df; /* เปลี่ยนสีติ๊กให้เข้ากับธีม */
+}
+
+fieldset fieldset {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    margin: 15px 0 5px 0;
+    background-color: #ffffff;
+}
+
+fieldset fieldset label {
+    display: inline;
+    font-weight: normal;
+    margin-right: 20px;
+    color: #2d3748;
+}
+
+/* ตกแต่งปุ่มลงทะเบียนให้มีสีสัน ไล่เฉดสี และมีอนิเมชันตอนเอาเมาส์ชี้ */
+button[type="submit"] {
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(78, 115, 223, 0.3);
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #3b5cb8 0%, #1a389c 100%);
+    box-shadow: 0 6px 15px rgba(78, 115, 223, 0.4);
+    transform: translateY(-1px); /* ขยับขึ้นเล็กน้อยเมื่อชี้เมาส์ */
+}
+
+/* ข้อ 10: input:user-invalid ขอบสีแดงชัดเจนและพื้นหลังชมพูอ่อน */
+input:user-invalid, select:user-invalid, textarea:user-invalid {
+    border-color: #e53e3e;
+    background-color: #fff5f5;
+}
+
+/* ข้อ 10: กรอบ focus ที่มองเห็นชัดเจนและเรืองแสง */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.2);
+    background-color: #fff;
+}

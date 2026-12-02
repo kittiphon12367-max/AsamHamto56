@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Portfolio - 4 สมาชิก</title>
+   
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Kanit:wght@300;500;700&family=Mitr:wght@400;600&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --text-main: #ffffff;
+            --text-sub: #94a3b8;
+        }
+
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+
+        .bg-glow-1, .bg-glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: pulseGlow 8s infinite alternate ease-in-out;
+        }
+        .bg-glow-1 { background: #3b82f6; top: -100px; left: -100px; }
+        .bg-glow-2 { background: #8b5cf6; bottom: -100px; right: -100px; animation-delay: -4s; }
+
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.3) translate(40px, 40px); }
+        }
+
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+
+        header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+
+        header p { color: var(--text-sub); font-size: 1.1rem; }
+
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: var(--theme-color);
+            box-shadow: 0 0 15px var(--theme-color);
+        }
+
+
+        .profile-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px var(--theme-glow);
+        }
+
+
+        .card-1 { --theme-color: #38bdf8; --theme-glow: rgba(56, 189, 248, 0.3); font-family: 'Chakra Petch', sans-serif; }
+        .card-2 { --theme-color: #4ade80; --theme-glow: rgba(74, 222, 128, 0.3); font-family: 'Kanit', sans-serif; }
+        .card-3 { --theme-color: #fb923c; --theme-glow: rgba(251, 146, 60, 0.3); font-family: 'Mitr', sans-serif; }
+        .card-4 { --theme-color: #c084fc; --theme-glow: rgba(192, 132, 252, 0.3); font-family: 'Prompt', sans-serif; }
+
+
+        .avatar-box {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 18px;
+        }
+
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--theme-color);
+            box-shadow: 0 0 15px var(--theme-glow);
+            transition: transform 0.4s ease;
+        }
+
+
+        .profile-card:hover .avatar { transform: scale(1.08) rotate(5deg); }
+
+
+        .profile-card h3 { margin: 10px 0 6px; font-size: 1.25rem; color: #ffffff; }
+        .role { font-size: 0.85rem; color: var(--theme-color); font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .bio { font-size: 0.9rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 22px; height: 45px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--theme-color), #1e293b);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--theme-glow);
+            filter: brightness(1.15);
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+
+    <header>
+        <h1>Our Team Portfolio</h1>
+        <p>ทำความรู้จักกับสมาชิกทั้ง 4 คนของเรา</p>
+    </header>
+
+
+    <div class="container">
+        <!-- สมาชิกคนที่ 1 -->
+        <div class="profile-card card-1">
+            <div class="avatar-box">
+                <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a3275302-aa41-42db-ad98-617c832625f7/dg485h8-147490d6-8107-4326-8a4b-e5b30999239c.png/v1/fill/w_1071,h_746,q_70,strp/luffy_gear_5_by_rosolinio_dg485h8-pre.jpg" alt="Profile" class="avatar">
+            </div>
+            <h3>Mr.Akkharachai Wattanajan</h3>
+            <div class="role">My Goatt</div>
+            <p class="bio">God an Goatt</p>
+            <a href="profile1.html" class="btn">ดูโปรไฟล์เพิ่มเติม</a>
+        </div>
+
+
+        <!-- สมาชิกคนที่ 2 -->
+        <div class="profile-card card-2">
+            <div class="avatar-box">
+                <img src="https://i.pinimg.com/474x/55/8b/b2/558bb27dc18011c1333786e0ee2f260c.jpg" alt="Profile" class="avatar">
+            </div>
+            <h3>Mr.Sirichat Chusak</h3>
+            <div class="role">Developer</div>
+            <p class="bio">"ทำวันนี้ให้ดีเพราะพรุ่งนี้อาจจะไม่ได้ทำ"</p>
+            <a href="profile2.html" class="btn">ดูโปรไฟล์เพิ่มเติม</a>
+        </div>
+
+
+        <!-- สมาชิกคนที่ 3 -->
+        <div class="profile-card card-3">
+            <div class="avatar-box">
+                <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/764a3aab-79c4-470b-87f8-8920c479dcec-profile_image-300x300.png" alt="Profile" class="avatar">
+            </div>
+            <h3>Mr.Kittiphon Chiangrot</h3>
+            <div class="role">Fuxk my love With my live</div>
+            <p class="bio">"อย่าทำให้วันนี้ดีที่สุดเพราะเดี๋ยวพรุ่งนี้ไม่มีอะไรทำ"</p>
+            <a href="profile3.html" class="btn">ดูโปรไฟล์เพิ่มเติม</a>
+        </div>
+
+
+        <!-- สมาชิกคนที่ 4 -->
+        <div class="profile-card card-4">
+            <div class="avatar-box">
+                <img src="https://4kwallpapers.com/images/wallpapers/itachi-uchiha-3840x2160-16723.jpg" alt="Profile" class="avatar">
+            </div>
+            <h3>Mr.Kittipong SudHarn</h3>
+            <div class="role">Project with my Kittipong</div>
+            <p class="bio">Dxntgiveafuq my love</p>
+            <a href="profile4.html" class="btn">ดูโปรไฟล์เพิ่มเติม</a>
+        </div>
+    </div>
+
+
+</body>
+</html>

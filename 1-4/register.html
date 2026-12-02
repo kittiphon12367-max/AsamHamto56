@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มลงทะเบียน</title>
+    <!-- เชื่อมโยงไฟล์ CSS ตามข้อ 10 -->
+    <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+
+    <h2>แบบฟอร์มลงทะเบียนผู้ใช้งาน</h2>
+
+    <!-- ข้อ 2: ใช้ POST เพราะมีรหัสผ่านและข้อมูลส่วนบุคคล ไม่ให้ไปปรากฏใน URL -->
+    <form action="register.php" method="post">
+        
+        <!-- ข้อ 3: กลุ่มที่ 1 ข้อมูลส่วนตัว -->
+        <fieldset>
+            <legend>ข้อมูลส่วนตัว</legend>
+            
+            <label for="fullname">ชื่อ-สกุล</label>
+            <input type="text" id="fullname" name="fullname" required maxlength="100">
+            <br><br>
+
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" name="email" required>
+            <br><br>
+
+            <label for="phone">เบอร์โทร</label>
+            <input type="tel" id="phone" name="phone" pattern="0[0-9]{9}">
+            <br><br>
+
+            <label for="birthdate">วันเกิด</label>
+            <input type="date" id="birthdate" name="birthdate">
+            <br><br>
+
+            <!-- ข้อ 6: เพิ่ม <select> เลือกแผนกวิชาอย่างน้อย 4 ตัวเลือก ตัวเลือกแรก value="" -->
+            <label for="department">แผนกวิชา</label>
+            <select id="department" name="department" required>
+                <option value="">-- เลือกแผนก --</option>
+                <option value="it">เทคโนโลยีสารสนเทศ</option>
+                <option value="cs">วิทยาการคอมพิวเตอร์</option>
+                <option value="se">วิศวกรรมซอฟต์แวร์</option>
+                <option value="db">เทคโนโลยีธุรกิจดิจิทัล</option>
+            </select>
+            <br><br>
+
+            <!-- ข้อ 7: เพิ่ม <textarea> สำหรับหมายเหตุหรือที่อยู่กำหนด rows="3" และ maxlength="300" -->
+            <label for="address">หมายเหตุหรือที่อยู่</label>
+            <textarea id="address" name="address" rows="3" maxlength="300"></textarea>
+            <br><br>
+
+            <!-- ข้อ 4: fieldset ย่อยสำหรับ radio สถานะผู้ใช้ -->
+            <fieldset>
+                <legend>สถานะผู้ใช้</legend>
+                <input type="radio" id="s-student" name="user_status" value="student">
+                <label for="s-student">นักศึกษา</label>
+                
+                <input type="radio" id="s-staff" name="user_status" value="staff">
+                <label for="s-staff">บุคลากร</label>
+            </fieldset>
+        </fieldset>
+
+        <br>
+
+        <!-- ข้อ 5: กลุ่มที่ 2 ข้อมูลบัญชีผู้ใช้ -->
+        <fieldset>
+            <legend>ข้อมูลบัญชีผู้ใช้</legend>
+            
+            <label for="student_id">รหัสนักศึกษา</label>
+            <input type="text" id="student_id" name="student_id" pattern="[0-9]{11}" inputmode="numeric" required>
+            <br><br>
+
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+        </fieldset>
+        
+        <br>
+
+        <!-- ข้อ 8: เพิ่ม checkbox ยอมรับเงื่อนไขการใช้งาน (required) -->
+        <div>
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">ยอมรับเงื่อนไขการใช้งาน</label>
+        </div>
+        
+        <br>
+        <!-- ข้อ 8: ปุ่มลงทะเบียน -->
+        <button type="submit">ลงทะเบียน</button>
+
+    </form>
+
+</body>
+<a href="index.html">
+    <button type="button">ไปที่หน้าแรก</button>
+</a>
+</html>

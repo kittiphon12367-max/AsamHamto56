@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปสเตอร์ประชาสัมพันธ์ - A4 แนวตั้ง / A3 แนวนอน</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@400;600;700;800&family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- กำหนดทิศทางกระดาษตอนพิมพ์ตามโหมดที่เลือก -->
+    <style id="dynamic-page-style">
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+    </style>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Kanit', 'Prompt', sans-serif;
+            background-color: #050a18;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- แถบควบคุมขนาดโปสเตอร์ (ซ่อนตอนสั่งพิมพ์) --- */
+        .control-bar {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(9, 18, 45, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(12px);
+            padding: 8px 18px;
+            border-radius: 50px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            width: max-content;
+            max-width: 96vw;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-bar span {
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            margin-right: 4px;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 6px 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .ctrl-btn.active {
+            background: linear-gradient(135deg, #2563eb, #db2777);
+            border-color: transparent;
+            box-shadow: 0 0 16px rgba(219, 39, 119, 0.55);
+        }
+
+        .ctrl-btn.upload-btn {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            border-color: transparent;
+        }
+
+        .ctrl-btn.clear-btn {
+            background: rgba(239, 68, 68, 0.22);
+            border-color: rgba(248, 113, 113, 0.5);
+            color: #fecaca;
+        }
+
+        .ctrl-btn.print-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-color: transparent;
+        }
+
+        #posterFileInput {
+            display: none;
+        }
+
+        /* --- เวทีแสดงผลเต็มหน้าจอ --- */
+        .viewport-stage {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            padding: 62px 12px 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scale-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-origin: center center;
+            transition: transform 0.22s ease;
+        }
+
+        /* --- แผ่นโปสเตอร์เต็มหน้า --- */
+        .poster-sheet {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #0b2458 0%, #09183c 50%, #13123d 100%);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+            border: 2px solid rgba(125, 211, 252, 0.45);
+            flex-shrink: 0;
+        }
+
+        /* A4 แนวตั้ง (210mm x 297mm) */
+        .poster-sheet.size-a4-portrait {
+            width: 210mm;
+            height: 297mm;
+        }
+
+        /* A3 แนวนอน (420mm x 297mm) */
+        .poster-sheet.size-a3-landscape {
+            width: 420mm;
+            height: 297mm;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(9, 18, 45, 0.92);
+            border: 2px dashed rgba(250, 204, 21, 0.85);
+            border-radius: 20px;
+            padding: 24px 28px;
+            max-width: 84%;
+            z-index: 2;
+        }
+
+        .poster-hint h2 {
+            font-size: 1.35rem;
+            color: #fde047;
+            margin-bottom: 8px;
+        }
+
+        .poster-hint p {
+            font-size: 0.92rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        /* แถบลิงก์ด้านล่างโปสเตอร์ */
+        .links-dock {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 8px;
+            z-index: 5;
+            background: rgba(7, 19, 48, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(250, 204, 21, 0.75);
+            border-radius: 16px;
+            padding: 6px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+        }
+
+        .profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .p-link {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .p-link:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .reg-btn {
+            text-decoration: none;
+            background: linear-gradient(135deg, #ec4899, #f59e0b);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid #ffffff;
+        }
+
+        /* --- การพิมพ์ให้เต็มแผ่นพอดี --- */
+        @media print {
+            html, body {
+                width: auto !important;
+                height: auto !important;
+                background: #050a18 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .control-bar,
+            .links-dock {
+                display: none !important;
+            }
+            .viewport-stage {
+                height: auto !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .scale-wrapper {
+                transform: none !important;
+                display: block !important;
+            }
+            .poster-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <span>ขนาดโปสเตอร์:</span>
+        <button id="btn-a4" class="ctrl-btn active" onclick="setPosterSize('a4-portrait', this)">A4 แนวตั้ง (210×297mm)</button>
+        <button id="btn-a3" class="ctrl-btn" onclick="setPosterSize('a3-landscape', this)">A3 แนวนอน (420×297mm)</button>
+        <label for="posterFileInput" class="ctrl-btn upload-btn">🖼️ เลือกรูปโปสเตอร์</label>
+        <input type="file" id="posterFileInput" accept="image/*" onchange="handleFileUpload(event)">
+        <button class="ctrl-btn clear-btn" onclick="clearSavedImage()">🗑️ ล้างรูป</button>
+        <button class="ctrl-btn print-btn" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+    </div>
+
+    <div id="stage" class="viewport-stage">
+        <div id="scaleWrapper" class="scale-wrapper">
+            <div id="poster" class="poster-sheet size-a4-portrait">
+
+                <img id="posterImg" src="" alt="" class="poster-img" onload="onImageLoaded()" onerror="onImageError()">
+
+                <div id="posterHint" class="poster-hint">
+                    <h2>ยังหาไฟล์รูปไม่เจอ</h2>
+                    <p>
+                        วางไฟล์ <code>11.png</code> (A4 แนวตั้ง) และ <code>12.png</code> (A3 แนวนอน) ไว้ข้างไฟล์ <code>index.html</code> หรือในโฟลเดอร์ <code>images/</code><br>
+                        หรือกดปุ่ม <strong>"เลือกรูปโปสเตอร์"</strong> ด้านบนเพื่อเลือกรูปจากเครื่องได้ทันที
+                    </p>
+                </div>
+
+                <!-- แถบลิงก์หน้า profile1, 2, 3, 4 และ register.html -->
+                <div class="links-dock">
+                    <div class="profile-links">
+                        <a href="profile1.html" class="p-link">Profile 1</a>
+                        <a href="profile2.html" class="p-link">Profile 2</a>
+                        <a href="profile3.html" class="p-link">Profile 3</a>
+                        <a href="profile4.html" class="p-link">Profile 4</a>
+                    </div>
+                    <a href="register.html" class="reg-btn">ไปที่หน้าลงทะเบียนผู้ใช้งาน →</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSize = 'a4-portrait';
+        const STORAGE_KEYS = {
+            'a4-portrait': 'saved_poster_a4_portrait',
+            'a3-landscape': 'saved_poster_a3_landscape'
+        };
+
+        // รายชื่อพาธไฟล์ที่จะลองโหลดอัตโนมัติ (รองรับทั้งวางข้าง index.html และในโฟลเดอร์ images/)
+        const candidatePaths = {
+            'a4-portrait': ['11.png', 'images/11.png', 'images/poster-a4.jpg', 'images/poster-a4.png'],
+            'a3-landscape': ['12.png', 'images/12.png', 'images/poster-a3.jpg', 'images/poster-a3.png']
+        };
+        let pathIndex = 0;
+
+        function loadPosterForSize(size) {
+            const img = document.getElementById('posterImg');
+            const hint = document.getElementById('posterHint');
+            pathIndex = 0;
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS[size]);
+                if (saved) {
+                    img.src = saved;
+                    img.style.display = 'block';
+                    hint.style.display = 'none';
+                    fitPosterToScreen();
+                    return;
+                }
+            } catch (err) {}
+
+            img.src = candidatePaths[size][0];
+        }
+
+        function onImageLoaded() {
+            const img = document.getElementById('posterImg');
+            const hint = document.getElementById('posterHint');
+            if (img.getAttribute('src')) {
+                img.style.display = 'block';
+                hint.style.display = 'none';
+            }
+            fitPosterToScreen();
+        }
+
+        function onImageError() {
+            const img = document.getElementById('posterImg');
+            const hint = document.getElementById('posterHint');
+            const list = candidatePaths[currentSize];
+            pathIndex++;
+
+            if (pathIndex < list.length) {
+                img.src = list[pathIndex];
+                return;
+            }
+
+            img.style.display = 'none';
+            hint.style.display = 'block';
+            fitPosterToScreen();
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try {
+                    localStorage.setItem(STORAGE_KEYS[currentSize], dataUrl);
+                } catch (err) {
+                    alert('ไฟล์รูปมีขนาดใหญ่เกินพื้นที่เก็บในเบราว์เซอร์ (แนะนำให้วางไฟล์ 11.png และ 12.png ไว้ข้างไฟล์ index.html)');
+                }
+                const img = document.getElementById('posterImg');
+                img.src = dataUrl;
+                img.style.display = 'block';
+                document.getElementById('posterHint').style.display = 'none';
+                fitPosterToScreen();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function clearSavedImage() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS[currentSize]);
+            } catch (err) {}
+            loadPosterForSize(currentSize);
+        }
+
+        function fitPosterToScreen() {
+            const wrapper = document.getElementById('scaleWrapper');
+            const poster = document.getElementById('poster');
+
+            const posterWidth = poster.offsetWidth;
+            const posterHeight = poster.offsetHeight;
+            const availWidth = window.innerWidth - 20;
+            const availHeight = window.innerHeight - 72;
+
+            const scale = Math.min(availWidth / posterWidth, availHeight / posterHeight);
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        function setPosterSize(size, btnElement) {
+            currentSize = size;
+            const poster = document.getElementById('poster');
+            const pageStyle = document.getElementById('dynamic-page-style');
+
+            poster.classList.remove('size-a4-portrait', 'size-a3-landscape');
+
+            if (size === 'a4-portrait') {
+                poster.classList.add('size-a4-portrait');
+                pageStyle.textContent = '@page { size: A4 portrait; margin: 0; }';
+            } else if (size === 'a3-landscape') {
+                poster.classList.add('size-a3-landscape');
+                pageStyle.textContent = '@page { size: A3 landscape; margin: 0; }';
+            }
+
+            loadPosterForSize(size);
+
+            document.querySelectorAll('.ctrl-btn').forEach(btn => {
+                if (!btn.classList.contains('print-btn') && !btn.classList.contains('upload-btn') && !btn.classList.contains('clear-btn')) {
+                    btn.classList.remove('active');
+                }
+            });
+            btnElement.classList.add('active');
+
+            fitPosterToScreen();
+        }
+
+        window.addEventListener('resize', fitPosterToScreen);
+        window.addEventListener('load', function() {
+            loadPosterForSize(currentSize);
+            fitPosterToScreen();
+        });
+    </script>
+
+</body>
+</html>
